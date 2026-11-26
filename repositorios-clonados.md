@@ -1,4 +1,4 @@
-# RepositÛrios clonados para an·lise
+# Reposit√≥rios clonados para an√°lise
 
 - `projetos-analisados/realworld`
 - `projetos-analisados/nestjs-realworld`

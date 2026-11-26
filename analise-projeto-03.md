@@ -1,21 +1,24 @@
 # Project 03 - Spring Boot RealWorld
 
-- RepositÛrio: [https://github.com/gothinkster/spring-boot-realworld-example-app](https://github.com/gothinkster/spring-boot-realworld-example-app)
-- Linguagem: Java
-- Framework: Spring Boot
-- API consumida: RealWorld API
-- Endpoint: /articles
-- MÈtodo HTTP: GET
-- Arquivo de integraÁ„o: $(System.Collections.Hashtable.filePath)
-- FunÁ„o/componente respons·vel: $(System.Collections.Hashtable.function)
+- **Reposit√≥rio:** [spring-boot-realworld-example-app](https://github.com/gothinkster/spring-boot-realworld-example-app)
+- **Linguagem:** Java
+- **Framework:** Spring Boot
+- **API consumida:** RealWorld API
+- **Endpoint:** `/articles`
+- **M√©todo HTTP:** `GET`
+- **Arquivo de integra√ß√£o:** `$(System.Collections.Hashtable.filePath)`
+- **Fun√ß√£o/componente respons√°vel:** `$(System.Collections.Hashtable.function)`
 
-## Trecho real de cÛdigo
+## Trecho real de c√≥digo
 
-`$([System.String]::Join('', (System.Collections.Hashtable.code.Split("
+```java
+$([System.String]::Join('', (System.Collections.Hashtable.code.Split("
 ").Select({ "
 " +  })))
-`
+```
 
-## ExplicaÁ„o tÈcnica
+## Explica√ß√£o t√©cnica
 
-The controller receives query parameters such as tag, author, and favorited and returns the recent article list in JSON from the RealWorld API contract.
+O controller recebe par√¢metros de consulta opcionais, como tag, author e favorited, e retorna a lista de artigos recentes no formato JSON.
+
+Essa implementa√ß√£o segue o contrato da RealWorld API, permitindo consultar artigos e aplicar filtros por meio de par√¢metros enviados na requisi√ß√£o HTTP GET.

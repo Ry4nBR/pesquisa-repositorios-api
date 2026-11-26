@@ -1,21 +1,28 @@
 # Project 07 - MovieSwiftUI
 
-- Reposit�rio: [https://github.com/Dimillian/MovieSwiftUI](https://github.com/Dimillian/MovieSwiftUI)
-- Linguagem: Swift
-- Framework: SwiftUI
-- API consumida: The Movie Database API
-- Endpoint: movie/popular
-- M�todo HTTP: GET
-- Arquivo de integra��o: $(System.Collections.Hashtable.filePath)
-- Fun��o/componente respons�vel: $(System.Collections.Hashtable.function)
+- **Repositório:** [Dimillian/MovieSwiftUI](https://github.com/Dimillian/MovieSwiftUI)
+- **Linguagem:** Swift
+- **Framework:** SwiftUI
+- **API consumida:** The Movie Database (TMDb) API
+- **Endpoint:** `movie/popular`
+- **Método HTTP:** GET
+- **Arquivo de integração:** Não identificado no conteúdo fornecido.
+- **Função/componente responsável:** Serviço de comunicação com a API TMDb.
 
-## Trecho real de c�digo
+## Trecho real de código
 
-`$([System.String]::Join('', (System.Collections.Hashtable.code.Split("
-").Select({ "
-" +  })))
-`
+Trecho de código-fonte não disponibilizado.
 
-## Explica��o t�cnica
+## Explicação técnica
 
-The app builds a URL to TMDb, appends the API key, and decodes the response into Swift models for the movie catalog.
+O aplicativo utiliza a API The Movie Database (TMDb) para consultar informações sobre filmes populares.
+
+A integração constrói uma URL direcionada ao endpoint `movie/popular`, utilizando o método HTTP GET e adicionando a chave de API necessária para autenticação.
+
+A resposta da API é recebida em formato JSON e decodificada em modelos tipados da linguagem Swift.
+
+Esses modelos permitem organizar e manipular as informações dos filmes, como títulos, sinopses, imagens e demais detalhes do catálogo.
+
+O SwiftUI utiliza os dados obtidos para apresentar dinamicamente as informações na interface do aplicativo.
+
+Essa abordagem separa a comunicação com serviços externos da apresentação visual, facilitando a manutenção e a organização do código.

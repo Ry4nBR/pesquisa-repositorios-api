@@ -1,21 +1,24 @@
 # Project 02 - NestJS RealWorld
 
-- RepositÛrio: [https://github.com/lujakob/nestjs-realworld-example-app](https://github.com/lujakob/nestjs-realworld-example-app)
-- Linguagem: TypeScript
-- Framework: NestJS
-- API consumida: RealWorld API
-- Endpoint: /articles
-- MÈtodo HTTP: GET
-- Arquivo de integraÁ„o: $(System.Collections.Hashtable.filePath)
-- FunÁ„o/componente respons·vel: $(System.Collections.Hashtable.function)
+- **Reposit√≥rio:** [nestjs-realworld-example-app](https://github.com/lujakob/nestjs-realworld-example-app)
+- **Linguagem:** TypeScript
+- **Framework:** NestJS
+- **API consumida:** RealWorld API
+- **Endpoint:** `/articles`
+- **M√©todo HTTP:** `GET`
+- **Arquivo de integra√ß√£o:** `$(System.Collections.Hashtable.filePath)`
+- **Fun√ß√£o/componente respons√°vel:** `$(System.Collections.Hashtable.function)`
 
-## Trecho real de cÛdigo
+## Trecho real de c√≥digo
 
-`$([System.String]::Join('', (System.Collections.Hashtable.code.Split("
+```typescript
+$([System.String]::Join('', (System.Collections.Hashtable.code.Split("
 ").Select({ "
 " +  })))
-`
+```
 
-## ExplicaÁ„o tÈcnica
+ ## Explica√ß√£o t√©cnica
 
-This controller exposes the article collection endpoint and validates the server-side API behavior of a NestJS RealWorld backend.
+O controller disponibiliza o endpoint de consulta da cole√ß√£o de artigos, permitindo que os clientes obtenham os dados por meio de requisi√ß√µes HTTP GET.
+
+Essa implementa√ß√£o permite validar o comportamento da API no backend desenvolvido com NestJS, verificando a exposi√ß√£o e o funcionamento do endpoint de artigos conforme o contrato da RealWorld API.

@@ -1,21 +1,26 @@
 # Project 04 - Laravel RealWorld
 
-- RepositÛrio: [https://github.com/gothinkster/laravel-realworld-example-app](https://github.com/gothinkster/laravel-realworld-example-app)
-- Linguagem: PHP
-- Framework: Laravel
-- API consumida: RealWorld API
-- Endpoint: /api/articles
-- MÈtodo HTTP: GET
-- Arquivo de integraÁ„o: $(System.Collections.Hashtable.filePath)
-- FunÁ„o/componente respons·vel: $(System.Collections.Hashtable.function)
+- **Reposit√≥rio:** [laravel-realworld-example-app](https://github.com/gothinkster/laravel-realworld-example-app)
+- **Linguagem:** PHP
+- **Framework:** Laravel
+- **API consumida:** RealWorld API
+- **Endpoint:** `/api/articles`
+- **M√©todo HTTP:** `GET`
+- **Arquivo de integra√ß√£o:** `$(System.Collections.Hashtable.filePath)`
+- **Fun√ß√£o/componente respons√°vel:** `$(System.Collections.Hashtable.function)`
 
-## Trecho real de cÛdigo
+## Trecho real de c√≥digo
 
-`$([System.String]::Join('', (System.Collections.Hashtable.code.Split("
+```php
+$([System.String]::Join('', (System.Collections.Hashtable.code.Split("
 ").Select({ "
 " +  })))
-`
+```
 
-## ExplicaÁ„o tÈcnica
+ ## Explica√ß√£o t√©cnica
 
-The controller loads the article list from the database and responds as JSON, implementing the RealWorld API endpoint for article queries.
+O controller carrega a lista de artigos armazenados no banco de dados e retorna os resultados no formato JSON.
+
+Essa implementa√ß√£o disponibiliza o endpoint de consulta de artigos da RealWorld API, permitindo que os clientes consumam os dados por meio de requisi√ß√µes HTTP do tipo GET.
+
+

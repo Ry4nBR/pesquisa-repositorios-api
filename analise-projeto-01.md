@@ -1,21 +1,25 @@
 # Project 01 - RealWorld
 
-- Reposit�rio: [https://github.com/gothinkster/realworld](https://github.com/gothinkster/realworld)
-- Linguagem: TypeScript/Playwright
-- Framework: API contract + browser tests
-- API consumida: https://api.realworld.show/api
-- Endpoint: /api/tags
-- M�todo HTTP: GET
-- Arquivo de integra��o: $(System.Collections.Hashtable.filePath)
-- Fun��o/componente respons�vel: $(System.Collections.Hashtable.function)
+- **Repositório:** [realworld](https://github.com/gothinkster/realworld)
+- **Linguagem:** TypeScript / Playwright
+- **Framework:** API Contract + Browser Tests
+- **API consumida:** [https://api.realworld.show/api](https://api.realworld.show/api)
+- **Endpoint:** `/api/tags`
+- **Método HTTP:** `GET`
+- **Arquivo de integração:** `$(System.Collections.Hashtable.filePath)`
+- **Função/componente responsável:** `$(System.Collections.Hashtable.function)`
 
-## Trecho real de c�digo
+## Trecho real de código
 
-`$([System.String]::Join('', (System.Collections.Hashtable.code.Split("
+```typescript
+$([System.String]::Join('', (System.Collections.Hashtable.code.Split("
 ").Select({ "
 " +  })))
-`
+```
+---
 
-## Explica��o t�cnica
+## Explicação técnica
 
-The test checks whether the external RealWorld API is reachable and returns a successful response before the application continues.
+O teste verifica se a API externa do RealWorld está acessível e retorna uma resposta HTTP bem-sucedida antes de a aplicação continuar sua execução.
+
+Essa validação permite verificar a disponibilidade do serviço externo e garantir que o endpoint /api/tags esteja respondendo corretamente às requisições HTTP GET, contribuindo para a validação da integração entre a aplicação e a API RealWorld.

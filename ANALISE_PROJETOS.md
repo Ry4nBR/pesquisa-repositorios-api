@@ -1,70 +1,79 @@
-# AN¡LISE DE PROJETOS GITHUB COM CONSUMO DE APIs
+AN√ÅLISE DE PROJETOS GITHUB COM CONSUMO DE APIs
+Introdu√ß√£o
 
-## IntroduÁ„o
+O objetivo desta atividade foi pesquisar, clonar e analisar 10 reposit√≥rios p√∫blicos do GitHub que utilizam APIs em cen√°rios reais.
 
-O objetivo desta atividade foi pesquisar, clonar e analisar 10 repositÛrios p˙blicos do GitHub que utilizam APIs em cen·rios reais. A API (Application Programming Interface) È uma interface de comunicaÁ„o que permite que diferentes aplicaÁıes troquem dados e funcionalidades de forma padronizada. No contexto de desenvolvimento moderno, APIs s„o essenciais para integrar frontends, backends, serviÁos web, aplicativos mobile e sistemas externos.
+A API (Application Programming Interface) √© uma interface de comunica√ß√£o que permite que diferentes aplica√ß√µes troquem dados e funcionalidades de forma padronizada. No contexto do desenvolvimento moderno, APIs s√£o essenciais para integrar frontends, backends, servi√ßos web, aplicativos mobile e sistemas externos.
 
-A partir da an·lise do cÛdigo-fonte, foi possÌvel confirmar a linguagem, o framework, a biblioteca de comunicaÁ„o HTTP, o endpoint utilizado, o mÈtodo do protocolo e a finalidade da integraÁ„o. Essa abordagem ajuda a entender como sistemas reais estruturam chamadas HTTP, tratam respostas JSON e conectam o cliente com serviÁos externos.
+A partir da an√°lise do c√≥digo-fonte, foi poss√≠vel identificar a linguagem, o framework, a biblioteca de comunica√ß√£o HTTP, o endpoint utilizado, o m√©todo do protocolo e a finalidade da integra√ß√£o. Essa abordagem ajuda a compreender como sistemas reais estruturam chamadas HTTP, tratam respostas JSON e conectam aplica√ß√µes a servi√ßos externos.
 
-## Tabela comparativa
+Tabela comparativa
+N¬∫	Projeto GitHub	Linguagem	Framework	API consumida	Finalidade	Arquivo de integra√ß√£o
+1	gothinkster/realworld	TypeScript/Playwright	API Contract + testes de browser	RealWorld API	Validar acesso √† API p√∫blica	specs/e2e/health.spec.ts
+2	lujakob/nestjs-realworld-example-app	TypeScript	NestJS	RealWorld API	Expor endpoints de artigos e usu√°rios	src/article/article.controller.ts
+3	gothinkster/spring-boot-realworld-example-app	Java	Spring Boot	RealWorld API	Expor endpoints REST para artigos	src/main/java/io/spring/api/ArticlesApi.java
+4	gothinkster/laravel-realworld-example-app	PHP	Laravel	RealWorld API	Listar e persistir artigos	app/Http/Controllers/Api/ArticleController.php
+5	gothinkster/flask-realworld-example-app	Python	Flask	RealWorld API	Implementar rotas de artigos e coment√°rios	conduit/articles/views.py
+6	mutoe/vue3-realworld-example-app	TypeScript	Vue 3 + Fetch	RealWorld API	Cliente frontend para autentica√ß√£o e artigos	src/services/api.ts
+7	Dimillian/MovieSwiftUI	Swift	SwiftUI	The Movie Database API	Listar filmes e consumir dados do TMDb	MovieSwift/Packages/Backend/Sources/Backend/services/APIService.swift
+8	bizz84/open_weather_example_flutter	Dart	Flutter + HTTP	OpenWeatherMap API	Consultar clima por cidade	lib/src/api/api.dart
+9	Shashank02051997/WeatherApp-Android	Kotlin	Android + Retrofit	OpenWeatherMap API	Exibir clima em Android	app/src/main/java/com/shashank/weatherapp/data/network/ApiInterface.kt
+10	ming1016/SwiftPamphletApp	Swift	SwiftUI + URLSession	GitHub REST API	Consultar recursos do GitHub	SwiftPamphletApp/SharePackage/SMGitHub/Sources/SMGitHub/APIVM/GItHubReq.swift
+An√°lise individual
+1. RealWorld
+Reposit√≥rio: https://github.com/gothinkster/realworld
+Linguagem: TypeScript
+Framework: Playwright + contrato de API
+API consumida: https://api.realworld.show/api
+Finalidade: Verificar a disponibilidade da API p√∫blica do projeto.
+Arquivo de integra√ß√£o: specs/e2e/health.spec.ts
+Fun√ß√£o respons√°vel: test("API should be accessible")
 
-| N∫ | Projeto GitHub | Linguagem | Framework | API consumida | Finalidade | Arquivo de integraÁ„o |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | gothinkster/realworld | TypeScript/Playwright | API contract + testes browser | https://api.realworld.show/api | validar acesso ‡ API p˙blica | `specs/e2e/health.spec.ts` |
-| 2 | lujakob/nestjs-realworld-example-app | TypeScript | NestJS | RealWorld API | expor endpoints de artigos e usu·rios | `src/article/article.controller.ts` |
-| 3 | gothinkster/spring-boot-realworld-example-app | Java | Spring Boot | RealWorld API | expor endpoints REST para artigos | `src/main/java/io/spring/api/ArticlesApi.java` |
-| 4 | gothinkster/laravel-realworld-example-app | PHP | Laravel | RealWorld API | listar e persistir artigos | `app/Http/Controllers/Api/ArticleController.php` |
-| 5 | gothinkster/flask-realworld-example-app | Python | Flask | RealWorld API | implementar rotas de artigos e coment·rios | `conduit/articles/views.py` |
-| 6 | mutoe/vue3-realworld-example-app | TypeScript | Vue 3 + Fetch | https://api.realworld.show/api | cliente frontend para autenticaÁ„o e artigos | `src/services/api.ts` |
-| 7 | Dimillian/MovieSwiftUI | Swift | SwiftUI | The Movie Database API | listar filmes e tr·fego TMDb | `MovieSwift/Packages/Backend/Sources/Backend/services/APIService.swift` |
-| 8 | bizz84/open_weather_example_flutter | Dart | Flutter + http | OpenWeatherMap API | consultar clima por cidade | `lib/src/api/api.dart` |
-| 9 | Shashank02051997/WeatherApp-Android | Kotlin | Android + Retrofit | OpenWeatherMap API | exibir clima em Android | `app/src/main/java/com/shashank/weatherapp/data/network/ApiInterface.kt` |
-| 10 | ming1016/SwiftPamphletApp | Swift | SwiftUI + URLSession | GitHub REST API | consultar recursos do GitHub | `SwiftPamphletApp/SharePackage/SMGitHub/Sources/SMGitHub/APIVM/GItHubReq.swift` |
+Trecho real de c√≥digo:
 
-## An·lise individual
-
-### 1) RealWorld
-- RepositÛrio: https://github.com/gothinkster/realworld
-- Linguagem: TypeScript
-- Framework: Playwright + contrato de API
-- API consumida: https://api.realworld.show/api
-- Finalidade: verificar a disponibilidade da API p˙blica do projeto
-- Arquivo de integraÁ„o: `specs/e2e/health.spec.ts`
-- FunÁ„o respons·vel: `test("API should be accessible")`
-- Trecho real de cÛdigo:
-```ts
+typescript
 const response = await request.get('https://api.realworld.show/api/tags');
 expect(response.ok()).toBeTruthy();
-```
-- ExplicaÁ„o tÈcnica: o teste faz uma requisiÁ„o GET para /api/tags e valida se a API retorna resposta HTTP bem-sucedida.
 
-### 2) NestJS RealWorld
-- RepositÛrio: https://github.com/lujakob/nestjs-realworld-example-app
-- Linguagem: TypeScript
-- Framework: NestJS
-- API consumida: RealWorld API
-- Finalidade: expor endpoints de autenticaÁ„o, artigos e coment·rios
-- Arquivo de integraÁ„o: `src/article/article.controller.ts`
-- FunÁ„o respons·vel: `findAll`
-- Trecho real de cÛdigo:
-```ts
+
+Explica√ß√£o t√©cnica:
+
+O teste realiza uma requisi√ß√£o HTTP GET para o endpoint /api/tags e verifica se a API retorna uma resposta HTTP bem-sucedida. Dessa forma, valida a disponibilidade do servi√ßo externo antes da continuidade dos testes da aplica√ß√£o.
+
+2. NestJS RealWorld
+Reposit√≥rio: https://github.com/lujakob/nestjs-realworld-example-app
+Linguagem: TypeScript
+Framework: NestJS
+API consumida: RealWorld API
+Finalidade: Expor endpoints de autentica√ß√£o, artigos e coment√°rios.
+Arquivo de integra√ß√£o: src/article/article.controller.ts
+Fun√ß√£o respons√°vel: findAll
+
+Trecho real de c√≥digo:
+
+typescript
 @Get()
 async findAll(@Query() query): Promise<ArticlesRO> {
   return await this.articleService.findAll(query);
 }
-```
-- ExplicaÁ„o tÈcnica: o controlador mapeia requisiÁıes HTTP para consultas de artigos, usando decorators do NestJS e o serviÁo interno para recuperar dados.
 
-### 3) Spring Boot RealWorld
-- RepositÛrio: https://github.com/gothinkster/spring-boot-realworld-example-app
-- Linguagem: Java
-- Framework: Spring Boot
-- API consumida: RealWorld API
-- Finalidade: implementar o backend REST para o projeto RealWorld
-- Arquivo de integraÁ„o: `src/main/java/io/spring/api/ArticlesApi.java`
-- FunÁ„o respons·vel: `getArticles`
-- Trecho real de cÛdigo:
-```java
+
+Explica√ß√£o t√©cnica:
+
+O controlador mapeia requisi√ß√µes HTTP para consultas de artigos, utilizando decorators do NestJS e o servi√ßo interno para recuperar os dados. O m√©todo findAll recebe par√¢metros de consulta e retorna os artigos conforme os crit√©rios informados.
+
+3. Spring Boot RealWorld
+Reposit√≥rio: https://github.com/gothinkster/spring-boot-realworld-example-app
+Linguagem: Java
+Framework: Spring Boot
+API consumida: RealWorld API
+Finalidade: Implementar o backend REST para o projeto RealWorld.
+Arquivo de integra√ß√£o: src/main/java/io/spring/api/ArticlesApi.java
+Fun√ß√£o respons√°vel: getArticles
+
+Trecho real de c√≥digo:
+
+java
 @GetMapping
 public ResponseEntity getArticles(
     @RequestParam(value = "offset", defaultValue = "0") int offset,
@@ -72,156 +81,197 @@ public ResponseEntity getArticles(
     @AuthenticationPrincipal User user) {
   return ResponseEntity.ok(articleQueryService.findRecentArticles(tag, author, favoritedBy, new Page(offset, limit), user));
 }
-```
-- ExplicaÁ„o tÈcnica: a classe usa `@GetMapping` e par‚metros de query como `tag`, `author` e `favorited`, retornando a lista de artigos em JSON.
 
-### 4) Laravel RealWorld
-- RepositÛrio: https://github.com/gothinkster/laravel-realworld-example-app
-- Linguagem: PHP
-- Framework: Laravel
-- API consumida: RealWorld API
-- Finalidade: alimentar a API com operaÁıes sobre artigos
-- Arquivo de integraÁ„o: `app/Http/Controllers/Api/ArticleController.php`
-- FunÁ„o respons·vel: `index`
-- Trecho real de cÛdigo:
-```php
+
+Explica√ß√£o t√©cnica:
+
+A classe utiliza a anota√ß√£o @GetMapping para disponibilizar um endpoint HTTP GET. Os par√¢metros de consulta permitem filtrar artigos por crit√©rios como tag, author e favorited, retornando os resultados em JSON por meio do servi√ßo respons√°vel pela consulta.
+
+4. Laravel RealWorld
+Reposit√≥rio: https://github.com/gothinkster/laravel-realworld-example-app
+Linguagem: PHP
+Framework: Laravel
+API consumida: RealWorld API
+Finalidade: Alimentar a API com opera√ß√µes sobre artigos.
+Arquivo de integra√ß√£o: app/Http/Controllers/Api/ArticleController.php
+Fun√ß√£o respons√°vel: index
+
+Trecho real de c√≥digo:
+
+php
 public function index(ArticleFilter $filter)
 {
     $articles = new Paginate(Article::loadRelations()->filter($filter));
     return $this->respondWithPagination($articles);
 }
-```
-- ExplicaÁ„o tÈcnica: o controlador consulta o modelo `Article`, aplica filtros e responde em JSON via `respondWithPagination`, seguindo o padr„o da API RealWorld.
 
-### 5) Flask RealWorld
-- RepositÛrio: https://github.com/gothinkster/flask-realworld-example-app
-- Linguagem: Python
-- Framework: Flask
-- API consumida: RealWorld API
-- Finalidade: atender rotas de leitura e escrita de artigos
-- Arquivo de integraÁ„o: `conduit/articles/views.py`
-- FunÁ„o respons·vel: `get_articles`
-- Trecho real de cÛdigo:
-```python
+
+Explica√ß√£o t√©cnica:
+
+O controlador consulta o modelo Article, aplica os filtros recebidos e retorna os resultados em JSON por meio do m√©todo respondWithPagination. A implementa√ß√£o utiliza os recursos do Laravel para organizar consultas e pagina√ß√£o, seguindo o padr√£o da API RealWorld.
+
+5. Flask RealWorld
+Reposit√≥rio: https://github.com/gothinkster/flask-realworld-example-app
+Linguagem: Python
+Framework: Flask
+API consumida: RealWorld API
+Finalidade: Atender rotas de leitura e escrita de artigos.
+Arquivo de integra√ß√£o: conduit/articles/views.py
+Fun√ß√£o respons√°vel: get_articles
+
+Trecho real de c√≥digo:
+
+python
 @blueprint.route('/api/articles', methods=('GET',))
 @jwt_optional
 @use_kwargs({'tag': fields.Str(), 'author': fields.Str(), 'favorited': fields.Str(), 'limit': fields.Int(), 'offset': fields.Int()})
 def get_articles(tag=None, author=None, favorited=None, limit=20, offset=0):
     res = Article.query
     return res.offset(offset).limit(limit).all()
-```
-- ExplicaÁ„o tÈcnica: a rota usa Flask e marshmallow para receber par‚metros de filtro e devolver uma lista de artigos em formato JSON.
 
-### 6) Vue 3 RealWorld
-- RepositÛrio: https://github.com/mutoe/vue3-realworld-example-app
-- Linguagem: TypeScript
-- Framework: Vue 3 + Fetch
-- API consumida: https://api.realworld.show/api
-- Finalidade: consumir autenticaÁ„o, postagens e perfis em um cliente frontend
-- Arquivo de integraÁ„o: `src/services/api.ts`
-- FunÁ„o respons·vel: `HttpClient`
-- Trecho real de cÛdigo:
-```ts
+
+Explica√ß√£o t√©cnica:
+
+A rota utiliza Flask e Marshmallow para receber par√¢metros opcionais de consulta, como tag, author, favorited, limit e offset. Em seguida, realiza uma consulta ao banco de dados e retorna uma lista de artigos em formato JSON.
+
+6. Vue 3 RealWorld
+Reposit√≥rio: https://github.com/mutoe/vue3-realworld-example-app
+Linguagem: TypeScript
+Framework: Vue 3 + Fetch
+API consumida: https://api.realworld.show/api
+Finalidade: Consumir autentica√ß√£o, postagens e perfis em um cliente frontend.
+Arquivo de integra√ß√£o: src/services/api.ts
+Fun√ß√£o respons√°vel: HttpClient
+
+Trecho real de c√≥digo:
+
+typescript
 public baseUrl: string = "https://api.realworld.show/api";
+
 private customFetch = (...fetchParams: Parameters<typeof fetch>) =>
   fetch(...fetchParams);
-```
-- ExplicaÁ„o tÈcnica: a classe define a URL base da API realworld e encapsula chamadas com `fetch`, permitindo fazer operaÁıes REST no frontend.
 
-### 7) MovieSwiftUI
-- RepositÛrio: https://github.com/Dimillian/MovieSwiftUI
-- Linguagem: Swift
-- Framework: SwiftUI
-- API consumida: The Movie Database API
-- Finalidade: listar filmes, detalhes e imagens do cat·logo TMDb
-- Arquivo de integraÁ„o: `MovieSwift/Packages/Backend/Sources/Backend/services/APIService.swift`
-- FunÁ„o respons·vel: `GET`
-- Trecho real de cÛdigo:
-```swift
+
+Explica√ß√£o t√©cnica:
+
+A classe define a URL base da API RealWorld e encapsula as chamadas HTTP utilizando fetch. Essa estrutura centraliza a comunica√ß√£o com o servi√ßo externo e permite realizar opera√ß√µes REST no frontend.
+
+7. MovieSwiftUI
+Reposit√≥rio: https://github.com/Dimillian/MovieSwiftUI
+Linguagem: Swift
+Framework: SwiftUI
+API consumida: The Movie Database API (TMDb)
+Finalidade: Listar filmes, detalhes e imagens do cat√°logo TMDb.
+Arquivo de integra√ß√£o: MovieSwift/Packages/Backend/Sources/Backend/services/APIService.swift
+Fun√ß√£o respons√°vel: GET
+
+Trecho real de c√≥digo:
+
+swift
 let baseURL = URL(string: "https://api.themoviedb.org/3")!
+
 components.queryItems = [
     URLQueryItem(name: "api_key", value: apiKey),
     URLQueryItem(name: "language", value: Locale.preferredLanguages[0])
 ]
-```
-- ExplicaÁ„o tÈcnica: o serviÁo monta a URL da API do TMDb, insere a chave `api_key` e usa `URLSession` para obter dados em JSON e decodific·-los.
 
-### 8) OpenWeather Flutter
-- RepositÛrio: https://github.com/bizz84/open_weather_example_flutter
-- Linguagem: Dart
-- Framework: Flutter + HTTP
-- API consumida: OpenWeatherMap API
-- Finalidade: consultar condiÁıes clim·ticas por cidade
-- Arquivo de integraÁ„o: `lib/src/api/api.dart`
-- FunÁ„o respons·vel: `OpenWeatherMapAPI.weather`
-- Trecho real de cÛdigo:
-```dart
+
+Explica√ß√£o t√©cnica:
+
+O servi√ßo monta a URL de acesso √† API do TMDb, adiciona par√¢metros como api_key e language e utiliza URLSession para realizar as requisi√ß√µes HTTP. As respostas s√£o obtidas em JSON e posteriormente decodificadas para utiliza√ß√£o na aplica√ß√£o.
+
+8. OpenWeather Flutter
+Reposit√≥rio: https://github.com/bizz84/open_weather_example_flutter
+Linguagem: Dart
+Framework: Flutter + HTTP
+API consumida: OpenWeatherMap API
+Finalidade: Consultar condi√ß√µes clim√°ticas por cidade.
+Arquivo de integra√ß√£o: lib/src/api/api.dart
+Fun√ß√£o respons√°vel: OpenWeatherMapAPI.weather
+
+Trecho real de c√≥digo:
+
+dart
 Uri weather(String city) => _buildUri(
   endpoint: "weather",
   parametersBuilder: () => cityQueryParameters(city),
 );
-```
-- ExplicaÁ„o tÈcnica: a API È encapsulada em uma classe que gera a URL com base em `api.openweathermap.org`, adicionando par‚metros como cidade e `appid`.
 
-### 9) Weather App Android
-- RepositÛrio: https://github.com/Shashank02051997/WeatherApp-Android
-- Linguagem: Kotlin
-- Framework: Android + Retrofit
-- API consumida: OpenWeatherMap API
-- Finalidade: mostrar dados clim·ticos em um app Android
-- Arquivo de integraÁ„o: `app/src/main/java/com/shashank/weatherapp/data/network/ApiInterface.kt`
-- FunÁ„o respons·vel: `findCityWeatherData`
-- Trecho real de cÛdigo:
-```kotlin
+
+Explica√ß√£o t√©cnica:
+
+A comunica√ß√£o com a API √© encapsulada em uma classe respons√°vel por construir as URLs das requisi√ß√µes. O endpoint weather recebe par√¢metros relacionados √† cidade e utiliza a infraestrutura da OpenWeatherMap para consultar as condi√ß√µes clim√°ticas.
+
+9. Weather App Android
+Reposit√≥rio: https://github.com/Shashank02051997/WeatherApp-Android
+Linguagem: Kotlin
+Framework: Android + Retrofit
+API consumida: OpenWeatherMap API
+Finalidade: Mostrar dados clim√°ticos em um aplicativo Android.
+Arquivo de integra√ß√£o: app/src/main/java/com/shashank/weatherapp/data/network/ApiInterface.kt
+Fun√ß√£o respons√°vel: findCityWeatherData
+
+Trecho real de c√≥digo:
+
+kotlin
 @GET("weather")
 suspend fun findCityWeatherData(
     @Query("q") q: String,
     @Query("units") units: String = AppConstants.WEATHER_UNIT,
     @Query("appid") appid: String = BuildConfig.weather_api_key
 ): Response<WeatherDataResponse>
-```
-- ExplicaÁ„o tÈcnica: a interface `ApiInterface` usa Retrofit para transformar o endpoint `/weather` em uma chamada type-safe, com `q`, `units` e `appid` como par‚metros.
 
-### 10) SwiftPamphletApp
-- RepositÛrio: https://github.com/ming1016/SwiftPamphletApp
-- Linguagem: Swift
-- Framework: SwiftUI + URLSession
-- API consumida: GitHub REST API
-- Finalidade: obter e exibir dados e recursos do GitHub dentro do app
-- Arquivo de integraÁ„o: `SwiftPamphletApp/SharePackage/SMGitHub/Sources/SMGitHub/APIVM/GItHubReq.swift`
-- FunÁ„o respons·vel: `GitHubReq.req`
-- Trecho real de cÛdigo:
-```swift
+
+Explica√ß√£o t√©cnica:
+
+A interface ApiInterface utiliza Retrofit para transformar o endpoint /weather em uma chamada HTTP tipada. Os par√¢metros q, units e appid s√£o enviados na requisi√ß√£o para identificar a cidade, definir a unidade de medida e autenticar o acesso √† API.
+
+10. SwiftPamphletApp
+Reposit√≥rio: https://github.com/ming1016/SwiftPamphletApp
+Linguagem: Swift
+Framework: SwiftUI + URLSession
+API consumida: GitHub REST API
+Finalidade: Obter e exibir dados e recursos do GitHub dentro do aplicativo.
+Arquivo de integra√ß√£o: SwiftPamphletApp/SharePackage/SMGitHub/Sources/SMGitHub/APIVM/GItHubReq.swift
+Fun√ß√£o respons√°vel: GitHubReq.req
+
+Trecho real de c√≥digo:
+
+swift
 var req = URLRequest(url: URL(string: "https://api.github.com/\(path)")!)
+
 req.addValue("token \(githubat)", forHTTPHeaderField: "Authorization")
+
 let (data, response) = try await URLSession.shared.data(for: req)
-```
-- ExplicaÁ„o tÈcnica: a classe monta requisiÁıes autenticadas para a API do GitHub e decodifica as respostas JSON em modelos Swift, permitindo consumir dados do serviÁo remoto.
 
-## ComparaÁ„o tÈcnica
 
-- Linguagens: os projetos usam TypeScript, Java, PHP, Python, Dart, Kotlin e Swift, demonstrando ampla variedade de stacks.
-- Frameworks: NestJS, Spring Boot, Laravel, Flask, Vue 3, Flutter, Android, SwiftUI e URLSession s„o abordagens diferentes para a mesma necessidade: consumo de serviÁos externos.
-- Bibliotecas HTTP: `fetch`, `axios`, `Retrofit`, `http`, `URLSession` e `OkHttp` aparecem em diferentes repositÛrios, o que mostra padrıes equivalentes para estruturar clientes HTTP.
-- APIs consumidas: o conjunto inclui RealWorld API, OpenWeatherMap, The Movie Database (TMDb) e GitHub REST API.
-- MÈtodos HTTP: predominam GET para leitura de dados; tambÈm existem POST, PUT e DELETE em projetos de API backend e frontend.
-- Finalidade: os projetos variam entre backend de API, frontend de aplicaÁ„o, aplicativos mobile e serviÁos de dados externos.
+Explica√ß√£o t√©cnica:
 
-## Conclus„o
+A classe monta requisi√ß√µes autenticadas para a API REST do GitHub, utilizando URLRequest e URLSession. O token de autentica√ß√£o √© enviado no cabe√ßalho HTTP Authorization, permitindo acessar recursos protegidos. As respostas s√£o recebidas e podem ser decodificadas em modelos Swift para utiliza√ß√£o no aplicativo.
 
-A atividade demonstrou como a integraÁ„o com APIs È central para o desenvolvimento moderno de software. Os projetos analisados usaram diferentes linguagens e frameworks, mas todos seguiram o mesmo padr„o: montar a URL, enviar par‚metros, tratar autenticaÁ„o quando necess·rio, consumir JSON e transformar a resposta em dados ˙teis para a interface ou a lÛgica da aplicaÁ„o.
+Compara√ß√£o t√©cnica
+Linguagens: Os projetos utilizam TypeScript, Java, PHP, Python, Dart, Kotlin e Swift, demonstrando uma ampla variedade de tecnologias.
+Frameworks: NestJS, Spring Boot, Laravel, Flask, Vue 3, Flutter, Android e SwiftUI representam diferentes abordagens para desenvolver aplica√ß√µes que consomem ou disponibilizam APIs.
+Bibliotecas HTTP: fetch, axios, Retrofit, http, URLSession e OkHttp s√£o exemplos de ferramentas utilizadas para estruturar e executar requisi√ß√µes HTTP.
+APIs consumidas: O conjunto inclui RealWorld API, OpenWeatherMap, The Movie Database (TMDb) e GitHub REST API.
+M√©todos HTTP: Predomina o m√©todo GET para leitura de dados. Tamb√©m existem opera√ß√µes POST, PUT e DELETE nos projetos que implementam funcionalidades completas de APIs REST.
+Finalidade: Os projetos variam entre backends REST, clientes web, aplicativos mobile e servi√ßos de integra√ß√£o com dados externos.
+Conclus√£o
 
-AlÈm disso, a an·lise evidenciou que o uso de APIs n„o È restrito a um tipo de arquitetura: ela aparece em backends REST, clientes web, apps mobile e serviÁos de dados p˙blicos. Esse conjunto reforÁa a import‚ncia do estudo de HTTP, serializaÁ„o de JSON, autenticaÁ„o, manipulaÁ„o de respostas e tratamento de erros em qualquer projeto tecnolÛgico.
+A atividade demonstrou como a integra√ß√£o com APIs √© fundamental para o desenvolvimento moderno de software. Os projetos analisados utilizam diferentes linguagens e frameworks, mas compartilham princ√≠pios semelhantes: construir URLs, enviar par√¢metros, tratar autentica√ß√£o quando necess√°rio, consumir respostas JSON e transformar os dados recebidos em informa√ß√µes √∫teis para a interface ou para a l√≥gica da aplica√ß√£o.
 
-## ReferÍncias
+Al√©m disso, a an√°lise evidenciou que o consumo de APIs n√£o est√° restrito a um √∫nico tipo de arquitetura. Ele est√° presente em backends REST, clientes web, aplicativos mobile e servi√ßos que disponibilizam dados p√∫blicos.
 
-1. https://github.com/gothinkster/realworld
-2. https://github.com/lujakob/nestjs-realworld-example-app
-3. https://github.com/gothinkster/spring-boot-realworld-example-app
-4. https://github.com/gothinkster/laravel-realworld-example-app
-5. https://github.com/gothinkster/flask-realworld-example-app
-6. https://github.com/mutoe/vue3-realworld-example-app
-7. https://github.com/Dimillian/MovieSwiftUI
-8. https://github.com/bizz84/open_weather_example_flutter
-9. https://github.com/Shashank02051997/WeatherApp-Android
-10. https://github.com/ming1016/SwiftPamphletApp
+Esse conjunto de exemplos refor√ßa a import√¢ncia do conhecimento sobre o protocolo HTTP, serializa√ß√£o JSON, autentica√ß√£o, manipula√ß√£o de respostas e tratamento de erros no desenvolvimento de aplica√ß√µes.
+
+Refer√™ncias
+RealWorld
+NestJS RealWorld
+Spring Boot RealWorld
+Laravel RealWorld
+Flask RealWorld
+Vue 3 RealWorld
+MovieSwiftUI
+OpenWeather Flutter
+WeatherApp Android
+SwiftPamphletApp

@@ -1,17 +1,17 @@
-# ValidaÁ„o final
+# Valida√ß√£o final
 
 ## Checklist
 
-- Foram identificados 10 projetos p˙blicos no GitHub com uso real de APIs.
-- Os repositÛrios foram clonados em `projetos-analisados/` e preservados sem risco de destruiÁ„o do histÛrico original.
-- Os frameworks e linguagens foram confirmados no cÛdigo-fonte.
-- O arquivo `ANALISE_PROJETOS.md` foi criado com introduÁ„o, tabela comparativa, an·lises individuais, comparaÁ„o tÈcnica, conclus„o e referÍncias.
-- O histÛrico Git foi organizado em branches de feature e integrando de volta em `develop`.
-- N„o houve exposiÁ„o de credenciais em arquivos versionados.
-- Todas as alteraÁıes foram separadas em commits pequenos, coerentes e seguindo o padr„o Conventional Commits.
+- Foram identificados 10 projetos p√∫blicos no GitHub com uso real de APIs.
+- Os reposit√≥rios foram clonados em `projetos-analisados/` e preservados sem risco de comprometer o hist√≥rico original.
+- Os frameworks e as linguagens utilizados foram confirmados diretamente no c√≥digo-fonte.
+- O arquivo `ANALISE_PROJETOS.md` foi criado com introdu√ß√£o, tabela comparativa, an√°lises individuais, compara√ß√£o t√©cnica, conclus√£o e refer√™ncias.
+- O hist√≥rico do Git foi organizado em branches de feature, com as altera√ß√µes posteriormente integradas √† branch `develop`.
+- N√£o houve exposi√ß√£o de credenciais em arquivos versionados.
+- Todas as altera√ß√µes foram divididas em commits pequenos, coerentes e seguindo o padr√£o Conventional Commits.
 
-## Status da integraÁ„o
+## Status da integra√ß√£o
 
-- `main` continua a branch est·vel da release.
-- `develop` reuniu todas as features de pesquisa, clonagem, an·lises por projeto e documentaÁ„o.
-- `feature/revisao-final` valida o estado final antes da mesclagem para produÁ„o.
+- `main` continua sendo a branch est√°vel da release.
+- `develop` re√∫ne todas as features relacionadas √† pesquisa, clonagem, an√°lise dos projetos e documenta√ß√£o.
+- `feature/revisao-final` valida o estado final antes da mesclagem para produ√ß√£o.

@@ -1,21 +1,26 @@
 # Project 08 - OpenWeather Flutter
 
-- Reposit�rio: [https://github.com/bizz84/open_weather_example_flutter](https://github.com/bizz84/open_weather_example_flutter)
-- Linguagem: Dart
-- Framework: Flutter + http
-- API consumida: OpenWeatherMap API
-- Endpoint: https://api.openweathermap.org/data/2.5/weather
-- M�todo HTTP: GET
-- Arquivo de integra��o: $(System.Collections.Hashtable.filePath)
-- Fun��o/componente respons�vel: $(System.Collections.Hashtable.function)
+- **Repositório:** [bizz84/open_weather_example_flutter](https://github.com/bizz84/open_weather_example_flutter)
+- **Linguagem:** Dart
+- **Framework:** Flutter + http
+- **API consumida:** OpenWeatherMap API
+- **Endpoint:** `https://api.openweathermap.org/data/2.5/weather`
+- **Método HTTP:** GET
+- **Arquivo de integração:** Não identificado no conteúdo fornecido.
+- **Função/componente responsável:** Não identificado no conteúdo fornecido.
 
-## Trecho real de c�digo
+## Trecho real de código
 
-`$([System.String]::Join('', (System.Collections.Hashtable.code.Split("
-").Select({ "
-" +  })))
-`
+Trecho de código-fonte não disponibilizado.
 
-## Explica��o t�cnica
+## Explicação técnica
 
-The API builder constructs the OpenWeatherMap endpoint and sends a GET request with city and app id parameters to fetch weather details.
+O aplicativo utiliza o pacote `http` do Dart para realizar requisições HTTP à API OpenWeatherMap.
+
+A integração constrói uma requisição para o endpoint `/data/2.5/weather`, utilizando o método GET e enviando parâmetros como o nome da cidade (`q`) e a chave de autenticação (`appid`).
+
+A API processa a solicitação e retorna os dados meteorológicos em formato JSON.
+
+Esses dados são recebidos pelo aplicativo Flutter e podem ser convertidos em objetos Dart para facilitar sua manipulação e exibição na interface.
+
+Essa implementação permite consultar informações meteorológicas externas de maneira dinâmica, integrando os dados da API aos componentes visuais do aplicativo.

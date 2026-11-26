@@ -1,16 +1,16 @@
 # Pesquisa dos 10 projetos GitHub com consumo de API
 
-## SeleÁ„o inicial
+## Sele√ß√£o inicial
 
-1. gothinkster/realworld
-2. lujakob/nestjs-realworld-example-app
-3. gothinkster/spring-boot-realworld-example-app
-4. gothinkster/laravel-realworld-example-app
-5. gothinkster/flask-realworld-example-app
-6. mutoe/vue3-realworld-example-app
-7. Dimillian/MovieSwiftUI
-8. bizz84/open_weather_example_flutter
-9. Shashank02051997/WeatherApp-Android
-10. ming1016/SwiftPamphletApp
+1. `gothinkster/realworld`
+2. `lujakob/nestjs-realworld-example-app`
+3. `gothinkster/spring-boot-realworld-example-app`
+4. `gothinkster/laravel-realworld-example-app`
+5. `gothinkster/flask-realworld-example-app`
+6. `mutoe/vue3-realworld-example-app`
+7. `Dimillian/MovieSwiftUI`
+8. `bizz84/open_weather_example_flutter`
+9. `Shashank02051997/WeatherApp-Android`
+10. `ming1016/SwiftPamphletApp`
 
-Todos os projetos foram clonados em `projetos-analisados/` e ser„o avaliados no cÛdigo-fonte para localizar integraÁıes reais de APIs.
+Todos os projetos foram clonados no diret√≥rio `projetos-analisados/` e ser√£o avaliados diretamente no c√≥digo-fonte para identificar e analisar integra√ß√µes reais com APIs.

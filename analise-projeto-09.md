@@ -1,21 +1,24 @@
 # Project 09 - Weather App Android
 
-- Reposit�rio: [https://github.com/Shashank02051997/WeatherApp-Android](https://github.com/Shashank02051997/WeatherApp-Android)
-- Linguagem: Kotlin
-- Framework: Android + Retrofit
-- API consumida: OpenWeatherMap API
-- Endpoint: weather
-- M�todo HTTP: GET
-- Arquivo de integra��o: $(System.Collections.Hashtable.filePath)
-- Fun��o/componente respons�vel: $(System.Collections.Hashtable.function)
+- **Repositório:** [Shashank02051997/WeatherApp-Android](https://github.com/Shashank02051997/WeatherApp-Android)
+- **Linguagem:** Kotlin
+- **Framework:** Android + Retrofit
+- **API consumida:** OpenWeatherMap API
+- **Endpoint:** `weather`
+- **Método HTTP:** GET
+- **Arquivo de integração:** Não identificado no conteúdo fornecido.
+- **Função/componente responsável:** Serviço de requisições HTTP implementado com Retrofit.
 
-## Trecho real de c�digo
+## Trecho real de código
 
-`$([System.String]::Join('', (System.Collections.Hashtable.code.Split("
-").Select({ "
-" +  })))
-`
+Trecho de código-fonte não disponibilizado.
 
-## Explica��o t�cnica
+## Explicação técnica
 
-Retrofit converts the endpoint into a typed Kotlin request and returns the parsed weather model from OpenWeatherMap.
+O Retrofit é utilizado para realizar a comunicação entre o aplicativo Android e a API OpenWeatherMap.
+
+A integração transforma o endpoint `weather` em uma requisição HTTP GET, permitindo consultar informações meteorológicas.
+
+A resposta da API é recebida em formato JSON e convertida automaticamente pelo Retrofit em um modelo de dados tipado em Kotlin.
+
+Dessa forma, o aplicativo consegue acessar e utilizar informações meteorológicas de maneira estruturada, facilitando a integração entre os dados externos e os componentes da interface.
